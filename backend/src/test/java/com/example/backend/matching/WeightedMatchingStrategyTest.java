@@ -203,6 +203,29 @@ class WeightedMatchingStrategyTest {
     }
 
 
+    @Test
+    void technical_blankCityShouldBeTreatedAsMissing() {
+
+        User reference = createCompleteUser(StudyMode.ONLINE);
+        User candidate = createCandidateA(StudyMode.ONLINE);
+
+        // Stadt enthält nur Leerzeichen
+        candidate.setCity("   ");
+
+        MatchResult result = strategy.calculate(reference, candidate);
+
+        assertEquals(110, result.rawScore());
+        assertEquals(120, result.maximumScore());
+        assertEquals(91, result.percentage());
+        assertEquals(91.67, result.informationCoverage(), 0.01);
+    }
+
+
+    private boolean bothAvailable(String first, String second) {
+        return first != null && !first.isBlank()
+                && second != null && !second.isBlank();
+    }
+
     private User createCandidateA(StudyMode mode) {
 
         User user = createCompleteUser(mode);
